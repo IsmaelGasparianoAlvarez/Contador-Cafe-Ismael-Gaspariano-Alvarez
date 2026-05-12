@@ -4,8 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -13,12 +12,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.contadordecafgasparianoalvarezismael.ui.theme.ContadorDeCafGasparianoAlvarezIsmaelTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            AppDeCafe()
+            // Aplicamos el tema personalizado del proyecto
+            ContadorDeCafGasparianoAlvarezIsmaelTheme {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    AppDeCafe()
+                }
+            }
         }
     }
 }
@@ -29,7 +37,7 @@ fun AppDeCafe() {
 
     PantallaContador(
         tazasActuales = cantidadDeTazas,
-        alPresionarAñadir = { cantidadDeTazas++ },
+        alPresionarAnadir = { cantidadDeTazas++ },
         alPresionarReiniciar = { cantidadDeTazas = 0 }
     )
 }
@@ -37,7 +45,7 @@ fun AppDeCafe() {
 @Composable
 fun PantallaContador(
     tazasActuales: Int,
-    alPresionarAñadir: () -> Unit,
+    alPresionarAnadir: () -> Unit,
     alPresionarReiniciar: () -> Unit
 ) {
     Column(
@@ -45,33 +53,29 @@ fun PantallaContador(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-
         Text(
             text = "Tazas de café: $tazasActuales",
             fontSize = 32.sp,
+            style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold
         )
 
         Spacer(modifier = Modifier.height(25.dp))
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(15.dp)
-        ) {
-            Button(onClick = alPresionarAñadir) {
+        Row(horizontalArrangement = Arrangement.spacedBy(15.dp)) {
+            Button(onClick = alPresionarAnadir) {
                 Text("Añadir taza")
             }
-
-            Button(onClick = alPresionarReiniciar) {
+            OutlinedButton(onClick = alPresionarReiniciar) {
                 Text("Reiniciar")
             }
         }
 
-        Spacer(modifier = Modifier.height(25.dp))
-
         if (tazasActuales >= 10) {
+            Spacer(modifier = Modifier.height(25.dp))
             Text(
                 text = "¡Demasiada cafeína!",
-                color = Color.Red,
+                color = MaterialTheme.colorScheme.error, // Usamos el color de error del tema
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
             )
